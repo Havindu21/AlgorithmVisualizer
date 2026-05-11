@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             comboBox1 = new ComboBox();
             btnGenerate = new Button();
             btnStart = new Button();
             btnReset = new Button();
             lblComparisons = new Label();
             panelCanvas = new Panel();
+            sortingTimer = new System.Windows.Forms.Timer(components);
             SuspendLayout();
             // 
             // comboBox1
@@ -64,6 +66,7 @@
             btnStart.TabIndex = 2;
             btnStart.Text = "Start";
             btnStart.UseVisualStyleBackColor = true;
+            btnStart.Click += btnStart_Click;
             // 
             // btnReset
             // 
@@ -73,6 +76,7 @@
             btnReset.TabIndex = 3;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = true;
+            btnReset.Click += btnReset_Click;
             // 
             // lblComparisons
             // 
@@ -92,6 +96,11 @@
             panelCanvas.Size = new Size(754, 333);
             panelCanvas.TabIndex = 5;
             panelCanvas.Paint += panelCanvas_Paint;
+            // 
+            // sortingTimer
+            // 
+            sortingTimer.Interval = 50;
+            sortingTimer.Tick += sortingTimer_Tick;
             // 
             // SortingVisualizerForm
             // 
@@ -120,5 +129,6 @@
         private Button btnReset;
         private Label lblComparisons;
         private Panel panelCanvas;
+        private System.Windows.Forms.Timer sortingTimer;
     }
 }
