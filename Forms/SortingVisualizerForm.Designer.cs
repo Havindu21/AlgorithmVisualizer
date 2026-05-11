@@ -28,12 +28,82 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "SortingVisualizerForm";
+            comboBox1 = new ComboBox();
+            btnGenerate = new Button();
+            btnStart = new Button();
+            btnReset = new Button();
+            lblComparisons = new Label();
+            SuspendLayout();
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Insertion Sort", "Quick Sort" });
+            comboBox1.Location = new Point(23, 26);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(151, 28);
+            comboBox1.TabIndex = 0;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            // 
+            // btnGenerate
+            // 
+            btnGenerate.Location = new Point(214, 26);
+            btnGenerate.Name = "btnGenerate";
+            btnGenerate.Size = new Size(103, 28);
+            btnGenerate.TabIndex = 1;
+            btnGenerate.Text = "Generate Array";
+            btnGenerate.UseVisualStyleBackColor = true;
+            // 
+            // btnStart
+            // 
+            btnStart.Location = new Point(354, 26);
+            btnStart.Name = "btnStart";
+            btnStart.Size = new Size(113, 28);
+            btnStart.TabIndex = 2;
+            btnStart.Text = "Start";
+            btnStart.UseVisualStyleBackColor = true;
+            // 
+            // btnReset
+            // 
+            btnReset.Location = new Point(493, 26);
+            btnReset.Name = "btnReset";
+            btnReset.Size = new Size(97, 28);
+            btnReset.TabIndex = 3;
+            btnReset.Text = "Reset";
+            btnReset.UseVisualStyleBackColor = true;
+            // 
+            // lblComparisons
+            // 
+            lblComparisons.AutoSize = true;
+            lblComparisons.Location = new Point(628, 29);
+            lblComparisons.Name = "lblComparisons";
+            lblComparisons.Size = new Size(110, 20);
+            lblComparisons.TabIndex = 4;
+            lblComparisons.Text = "Comparisons: 0";
+            lblComparisons.Click += lblComparisons_Click;
+            // 
+            // SortingVisualizerForm
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(800, 450);
+            Controls.Add(lblComparisons);
+            Controls.Add(btnReset);
+            Controls.Add(btnStart);
+            Controls.Add(btnGenerate);
+            Controls.Add(comboBox1);
+            Name = "SortingVisualizerForm";
+            Text = "SortingVisualizerForm";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private ComboBox comboBox1;
+        private Button btnGenerate;
+        private Button btnStart;
+        private Button btnReset;
+        private Label lblComparisons;
     }
 }
