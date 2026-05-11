@@ -33,6 +33,7 @@
             btnStart = new Button();
             btnReset = new Button();
             lblComparisons = new Label();
+            panelCanvas = new Panel();
             SuspendLayout();
             // 
             // comboBox1
@@ -53,6 +54,7 @@
             btnGenerate.TabIndex = 1;
             btnGenerate.Text = "Generate Array";
             btnGenerate.UseVisualStyleBackColor = true;
+            btnGenerate.Click += btnGenerate_Click;
             // 
             // btnStart
             // 
@@ -82,18 +84,30 @@
             lblComparisons.Text = "Comparisons: 0";
             lblComparisons.Click += lblComparisons_Click;
             // 
+            // panelCanvas
+            // 
+            panelCanvas.BackColor = SystemColors.Window;
+            panelCanvas.Location = new Point(23, 86);
+            panelCanvas.Name = "panelCanvas";
+            panelCanvas.Size = new Size(754, 333);
+            panelCanvas.TabIndex = 5;
+            panelCanvas.Paint += panelCanvas_Paint;
+            // 
             // SortingVisualizerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(panelCanvas);
             Controls.Add(lblComparisons);
             Controls.Add(btnReset);
             Controls.Add(btnStart);
             Controls.Add(btnGenerate);
             Controls.Add(comboBox1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "SortingVisualizerForm";
             Text = "SortingVisualizerForm";
+            Load += SortingVisualizerForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -105,5 +119,6 @@
         private Button btnStart;
         private Button btnReset;
         private Label lblComparisons;
+        private Panel panelCanvas;
     }
 }
