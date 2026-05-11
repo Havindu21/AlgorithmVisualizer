@@ -283,7 +283,7 @@ namespace AlgorithmVisualizer.Forms
 
         private void btnSettings_Click(object sender, EventArgs e)
         {
-            SettingsForm settingsForm = new SettingsForm();
+            SettingsForm settingsForm = new SettingsForm(SettingsForm.SettingsMode.Sorting);
 
             if (settingsForm.ShowDialog() == DialogResult.OK)
             {
