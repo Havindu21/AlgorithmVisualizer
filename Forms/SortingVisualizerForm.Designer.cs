@@ -36,6 +36,7 @@
             lblComparisons = new Label();
             panelCanvas = new Panel();
             sortingTimer = new System.Windows.Forms.Timer(components);
+            btnSettings = new Button();
             SuspendLayout();
             // 
             // comboBox1
@@ -50,7 +51,7 @@
             // 
             // btnGenerate
             // 
-            btnGenerate.Location = new Point(214, 26);
+            btnGenerate.Location = new Point(193, 26);
             btnGenerate.Name = "btnGenerate";
             btnGenerate.Size = new Size(103, 28);
             btnGenerate.TabIndex = 1;
@@ -60,7 +61,7 @@
             // 
             // btnStart
             // 
-            btnStart.Location = new Point(354, 26);
+            btnStart.Location = new Point(312, 26);
             btnStart.Name = "btnStart";
             btnStart.Size = new Size(113, 28);
             btnStart.TabIndex = 2;
@@ -70,7 +71,7 @@
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(493, 26);
+            btnReset.Location = new Point(441, 26);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(97, 28);
             btnReset.TabIndex = 3;
@@ -81,7 +82,7 @@
             // lblComparisons
             // 
             lblComparisons.AutoSize = true;
-            lblComparisons.Location = new Point(628, 29);
+            lblComparisons.Location = new Point(667, 30);
             lblComparisons.Name = "lblComparisons";
             lblComparisons.Size = new Size(110, 20);
             lblComparisons.TabIndex = 4;
@@ -102,11 +103,22 @@
             sortingTimer.Interval = 50;
             sortingTimer.Tick += sortingTimer_Tick;
             // 
+            // btnSettings
+            // 
+            btnSettings.Location = new Point(556, 25);
+            btnSettings.Name = "btnSettings";
+            btnSettings.Size = new Size(94, 29);
+            btnSettings.TabIndex = 6;
+            btnSettings.Text = "Settings";
+            btnSettings.UseVisualStyleBackColor = true;
+            btnSettings.Click += btnSettings_Click;
+            // 
             // SortingVisualizerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnSettings);
             Controls.Add(panelCanvas);
             Controls.Add(lblComparisons);
             Controls.Add(btnReset);
@@ -130,5 +142,6 @@
         private Label lblComparisons;
         private Panel panelCanvas;
         private System.Windows.Forms.Timer sortingTimer;
+        private Button btnSettings;
     }
 }

@@ -11,8 +11,10 @@ namespace AlgorithmVisualizer.Forms
     public partial class SortingVisualizerForm : Form
     {
 
-        private int[] array;
         private Random random = new Random();
+        private Queue<(int, int)> quickSortSwaps = new Queue<(int, int)>();
+
+        private int[] array;
         private int i = 1;
         private int j = 1;
 
@@ -23,9 +25,12 @@ namespace AlgorithmVisualizer.Forms
         private int currentIndex = -1;
         private int comparingIndex = -1;
 
+        private int arraySize = 50;
+        private int animationSpeed = 50;
+
         private void GenerateRandomArray()
         {
-            array = new int[50];
+            array = new int[arraySize];
 
             for (int i = 0; i < array.Length; i++)
             {
@@ -43,6 +48,19 @@ namespace AlgorithmVisualizer.Forms
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+            // If the user changes the algorithm while sorting, stop and reset state.
+            sortingTimer.Stop();
+            isSorting = false;
+            currentIndex = -1;
+            comparingIndex = -1;
+            i = 1;
+            j = 1;
+            quickSortSwaps.Clear();
+
+            btnStart.Enabled = true;
+            btnGenerate.Enabled = true;
+
+            panelCanvas.Invalidate();
         }
 
         private void lblComparisons_Click(object sender, EventArgs e)
@@ -93,6 +111,8 @@ namespace AlgorithmVisualizer.Forms
         private void SortingVisualizerForm_Load(object sender, EventArgs e)
         {
             GenerateRandomArray();
+            sortingTimer.Interval = animationSpeed;
+            comboBox1.SelectedIndex = 0;
         }
 
         private void btnStart_Click(object sender, EventArgs e)
@@ -100,10 +120,25 @@ namespace AlgorithmVisualizer.Forms
             if (array == null || array.Length == 0)
                 return;
 
-            isSorting = true;
-
             btnStart.Enabled = false;
             btnGenerate.Enabled = false;
+
+            comparisons = 0;
+            UpdateComparisonLabel();
+
+            if (comboBox1.SelectedIndex == 0)
+            {
+                i = 1;
+                j = 1;
+            }
+            else
+            {
+                quickSortSwaps.Clear();
+
+                int[] tempArray = (int[])array.Clone();
+
+                GenerateQuickSortSteps(tempArray, 0, tempArray.Length - 1);
+            }
 
             sortingTimer.Start();
         }
@@ -133,6 +168,65 @@ namespace AlgorithmVisualizer.Forms
 
             btnStart.Enabled = true;
             btnGenerate.Enabled = true;
+        }
+
+        private void GenerateQuickSortSteps(int[] arr, int low, int high)
+        {
+            if (low >= high)
+                return;
+
+            int pivot = arr[high];
+
+            int partitionIndex = low;
+
+            for (int k = low; k < high; k++)
+            {
+                if (arr[k] < pivot)
+                {
+                    quickSortSwaps.Enqueue((k, partitionIndex));
+
+                    int temp = arr[k];
+                    arr[k] = arr[partitionIndex];
+                    arr[partitionIndex] = temp;
+
+                    partitionIndex++;
+                }
+            }
+
+            quickSortSwaps.Enqueue((partitionIndex, high));
+
+            int swapTemp = arr[partitionIndex];
+            arr[partitionIndex] = arr[high];
+            arr[high] = swapTemp;
+
+            GenerateQuickSortSteps(arr, low, partitionIndex - 1);
+            GenerateQuickSortSteps(arr, partitionIndex + 1, high);
+        }
+
+        private void QuickSortStep()
+        {
+            if (quickSortSwaps.Count == 0)
+            {
+                sortingTimer.Stop();
+
+                btnStart.Enabled = true;
+                btnGenerate.Enabled = true;
+
+                return;
+            }
+
+            var swap = quickSortSwaps.Dequeue();
+
+            int temp = array[swap.Item1];
+            array[swap.Item1] = array[swap.Item2];
+            array[swap.Item2] = temp;
+
+            currentIndex = swap.Item1;
+            comparingIndex = swap.Item2;
+
+            comparisons++;
+
+            UpdateComparisonLabel();
         }
 
         private void InsertionSortStep()
@@ -175,11 +269,32 @@ namespace AlgorithmVisualizer.Forms
 
         private void sortingTimer_Tick(object sender, EventArgs e)
         {
-            InsertionSortStep();
+            if (comboBox1.SelectedIndex == 0)
+            {
+                InsertionSortStep();
+            }
+            else
+            {
+                QuickSortStep();
+            }
 
             panelCanvas.Invalidate();
         }
 
+        private void btnSettings_Click(object sender, EventArgs e)
+        {
+            SettingsForm settingsForm = new SettingsForm();
 
+            if (settingsForm.ShowDialog() == DialogResult.OK)
+            {
+                arraySize = settingsForm.ArraySize;
+
+                animationSpeed = settingsForm.AnimationSpeed;
+
+                sortingTimer.Interval = animationSpeed;
+
+                GenerateRandomArray();
+            }
+        }
     }
 }

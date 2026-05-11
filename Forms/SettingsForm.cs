@@ -14,5 +14,26 @@ namespace AlgorithmVisualizer.Forms
         {
             InitializeComponent();
         }
+
+        private void SettingsForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
+        public int ArraySize
+        {
+            get { return (int)numArraySize.Value; }
+        }
+
+        public int AnimationSpeed
+        {
+            get { return (int)numSpeed.Value; }
+        }
     }
 }
